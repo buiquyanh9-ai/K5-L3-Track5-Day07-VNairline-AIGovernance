@@ -2,7 +2,7 @@
 
 **Nhóm:** VNairline   **Thành viên có mặt:** buiquyanh9-ai, hoangngochieu10012000, Danh1126, ZuyNoNguyen
 
-## Ba câu hỏi
+## Bốn câu hỏi
 1. Nguồn dữ liệu nào nhóm tranh luận lâu nhất trước khi quyết định? Điều gì làm nhóm chốt? Nguồn nhóm tranh luận lâu nhất là **`S1A_APP`** (900 hồ sơ, 2023–2024). Nhóm cân nhắc giữ vì cỡ mẫu lớn, nhãn do chính nhân viên tuyển dụng CaseCo gán và có tương quan giữa điểm bài test với nhãn cao nhất (+0,42). Điều làm nhóm chốt **LOAI** `S1A_APP` là cơ sở pháp lý cho mục đích huấn luyện AI: hồ sơ chỉ được thu thập để xét tuyển với điều khoản chung "cải thiện dịch vụ", không có ô đồng ý riêng cho huấn luyện mô hình theo Luật BVDLCN 91/2025/QH15 (khác với `S1B_APP` có ô đồng ý riêng không bật sẵn). Nhờ vậy nhóm chỉ giữ `S1B_APP` và lọc bỏ 23 hồ sơ đã phản đối (`phan_doi_huan_luyen=co`), còn 977 hồ sơ.
 2. Số liệu nào trong ket-qua/so-lieu-datasheet.md làm nhóm bất ngờ nhất, và nó thay đổi quyết định nào?: Từ 2.600 hồ sơ gốc, sau khi loại 3 nguồn không đạt cơ sở pháp lý/chất lượng (S1A_APP, S2_MOI_GIOI, S3_DOI_TAC) và 23 hồ sơ phản đối ở S1B_APP, tập huấn luyện còn 977 hồ sơ. Phân tích thành phần cho thấy sự mất cân bằng và thiên lệch nhãn lịch sử rõ rệt: nhóm Nữ chỉ chiếm 12% (122/977) nhưng có tỷ lệ thiếu nam_kinh_nghiem tới 25% (so với 3% ở Nam); tỷ số tỷ lệ duyệt giữa các nhóm vi phạm ngưỡng 0,8 ở cả khu vực (0,66 — tỉnh lân cận 38% so với nội/ngoại thành 57%) và nhóm tuổi (0,77 — nhóm 50+ đạt 42% so với 30–39 đạt 55%) dù điểm bài test trung bình ngang nhau (~73,0–75,4). Ngoài ra xuất hiện các biến đại diện mạnh như ten_dem (Cramér's V = 1,00 với giới tính) và thiet_bi (V = 0,33 với tuổi), nên nhóm kết luận DUNG_CO_DIEU_KIEN gắn với hai yêu cầu kiểm định Y5 và Y6.
 3. Bỏ cột `gioi_tinh` có làm mô hình hết thiên lệch theo giới không? Dẫn một con số để trả lời. **Không.** Thông tin giới tính vẫn đi vào mô hình qua biến đại diện (proxy) và nhãn lịch sử: trên 977 hồ sơ `S1B_APP` trong `ket-qua/so-lieu-datasheet.md`, tên đệm tách từ `ho_ten` có **Cramér's V = 1,00** với `gioi_tinh`, và tình trạng bị trống của `nam_kinh_nghiem` có **Cramér's V = 0,30** với `gioi_tinh` (Nữ thiếu **25%**, Nam chỉ thiếu **3%**). Ngoài ra, nhãn lịch sử đã thiên lệch sẵn: Nữ có điểm bài test trung bình cao hơn Nam (**75,4** so với **73,2**) nhưng tỷ lệ được duyệt lại thấp hơn (**48%** so với **54%**). Vì vậy phải loại biến đại diện và giữ `gioi_tinh` riêng ở nhóm `KIEM_DINH` để đo công bằng thay vì chỉ bỏ cột.
@@ -10,3 +10,28 @@
 
 ## Câu hỏi nhóm mang sang Ngày 8
 - DriverFast không thuộc Danh mục QĐ 33/2026 nên theo luật là THAP, dù tác động lên ứng viên là CAO. Nếu muốn đề xuất bổ sung tuyển dụng vào Danh mục (NĐ 142 Điều 7 khoản 2, Điều 8 khoản 1), cần bằng chứng gì? Nhân viên tuyển dụng có giám sát thực chất (Điều 8 khoản 2 điểm b) không?
+
+## Ghi chú bàn giao phần buiquyanh9-ai
+
+- Bản nháp ba chu trình đối chiếu `du-lieu/kiem-soat.csv`, `du-lieu/su-co.csv`, mã trong `scripts/_chung.py`, `RUBRIC.md` và handout 18. Các ngưỡng Y1–Y4 là yêu cầu đề xuất để nhóm duyệt; không phải số đo hiệu năng hiện có. Ngưỡng tỷ số 0.80 là cổng kiểm định của bài lab, không tự chứng minh không phân biệt đối xử.
+- S1 lấy dữ kiện Amazon từ dòng nguồn Reuters 10/10/2018 trong `du-lieu/su-co.csv`: thiên lệch bắt đầu ở dữ liệu lịch sử. S2 theo mô tả EEOC 2023 là quy tắc cố định theo tuổi và giới nên ghi KHONG_AP_DUNG cho phân loại hệ thống AI; rủi ro phân biệt đối xử vẫn tồn tại. Nhóm RMF_FAIR của S2 dùng để thảo luận bài học công bằng theo yêu cầu bài tập, không khẳng định đây là AI.
+- S3 ưu tiên rủi ro đầu độc và nội dung thù ghét khi mở tương tác công khai; chọn TRIEN_KHAI là chỗ thiếu kiểm soát cập nhật từ người dùng. S4 chọn XAY_DUNG vì bỏ sót tình huống người đi bộ và thiết kế vô hiệu phanh; S5 chọn TRIEN_KHAI vì thiếu kiểm chứng câu trả lời chính sách và quy trình chịu trách nhiệm; S6 chọn DU_LIEU vì vấn đề bắt đầu từ thu thập ảnh thiếu căn cứ. Các giai đoạn này là phân tích cần nhóm đối chiếu lại slide, không phải kết luận điều tra mới.
+- Mức luật là bài tập giả định áp dụng tại Việt Nam theo [QĐ 33/2026](https://chinhphu.vn/?docid=218658&pageid=27160&typegroupid=5) và [NĐ 142/2026](https://vanban.chinhphu.vn/?classid=1&docid=218029&pageid=27160&typegroupid=4), không phải mức cơ quan nước ngoài đã xếp cho sự cố. S1 THAP vì tuyển dụng không thuộc Danh mục; S3 và S5 TRUNG_BINH theo giả định tương tác có thể làm người dùng nhầm về AI. S4 CAO theo mục VI.1 vì đầu ra trực tiếp điều khiển phương tiện. S6 THAP trong phạm vi mô tả cơ sở tra cứu khuôn mặt; chưa có bằng chứng đáp ứng phạm vi tố tụng công ích mục V.1 hoặc xử lý thời gian thực tại đầu mối giao thông mục VI.6. Nếu mục đích triển khai đổi phải phân loại lại; THAP không có nghĩa thu thập dữ liệu là hợp pháp.
+- Đã hoàn thiện Y5 từ chênh lệch nhãn theo tuổi (0.77) và khu vực (0.66): rà nhãn kiểm định độc lập và yêu cầu tỷ số khuyến nghị >= 0.80 trước phát hành. Y6 từ các biến đại diện: chốt danh sách 3 đặc trưng, không dùng cột được bảo vệ/biến đại diện đã loại và kiểm V < 0.20 cho đặc trưng phân loại cùng chỉ báo thiếu được xét trước huấn luyện. Các ngưỡng chưa phải kết quả mô hình đã đạt. Charter đã tổng hợp 10 hệ thống AI, 7 tác động CAO và 4 shadow AI; ưu tiên dựa trên điểm và bằng chứng trong risk register. Nhóm đối chiếu lại với slide trước nộp.
+
+## Nguồn hỗ trợ của trợ lý AI
+
+Theo `RULES.md`: mỗi kết luận, mỗi rủi ro do trợ lý AI gợi ý phải ghi nguồn và được nhóm kiểm lại với số liệu và slide.
+
+- **Claude Code (Claude Opus 5.5, Anthropic), dùng cùng `buiquyanh9-ai` trong VS Code.** Phạm vi AI đã làm:
+  - Đọc repo, tóm tắt yêu cầu bài và đề xuất chia việc 4 người theo chuỗi phụ thuộc (`PHAN-CONG.md`, cột Phân công và bảng vai trong `TEAM.md`). Nhóm chọn người cho từng vai.
+  - Rà file ZIP tài liệu Ngày 5–6: xác định là bài của nhóm khác nên **không dùng**, kể cả phần đáp án Ngày 7 kèm theo.
+  - Ghép các mục Ngày 2–6 của Charter từ fork của thành viên: Ngày 2–5 từ Charter Checkpoint 1 nhóm XuSo36 (`buiquyanh9-ai`, `hoangngochieu10012000`), Ngày 6 từ fork của `ZuyNoNguyen`. AI chỉ trình bày lại và đổi link tương đối thành link GitHub, không đổi nội dung.
+  - Thao tác git (pull, gộp conflict ở `TEAM.md` và `lab-7.md`, giữ cả hai bên), chạy `kiem_datasheet.py` và `python3 -m labkit` để báo phần còn thiếu.
+  - **AI không điền** `vong-doi.csv`, `su-co.csv`, `yeu-cau-kiem-duoc.csv`, `quyet-dinh-nguon.csv`, `quyet-dinh-thuoc-tinh.csv`, `datasheet.md`, `khao-sat-phan-loai.csv`, `danh-muc-ai.csv`, `risk-register.csv`, mục Quản trị AI của Charter hay các câu trả lời trong file này; không chọn nguồn, cột hay kết luận cho nhóm.
+- **Các thành viên khác có dùng trợ lý AI cho phần việc của mình.** Mỗi người tự kiểm phần mình phụ trách trước khi đẩy lên `main`:
+  - `hoangngochieu10012000`: quyết định nguồn và thuộc tính, đối chiếu với `ket-qua/so-lieu-datasheet.md` (977 hồ sơ, Cramér's V) và chạy `kiem_datasheet.py`.
+  - `Danh1126`: datasheet và Y5, Y6, đối chiếu từng con số với `ket-qua/so-lieu-datasheet.md`.
+  - `ZuyNoNguyen`: khảo sát, danh mục AI và risk register, đối chiếu mức luật với QĐ 33/2026, NĐ 142/2026 và chạy ba script Lab B.
+  - `buiquyanh9-ai`: ba chu trình và mục Quản trị AI, đối chiếu `du-lieu/`, `RUBRIC.md`, handout 18 và chạy ba script chu trình.
+- Script tự kiểm chỉ soát hình thức. Lập luận, ngưỡng và mức phân loại là phán đoán của nhóm, được đọc chéo trước khi nộp.
