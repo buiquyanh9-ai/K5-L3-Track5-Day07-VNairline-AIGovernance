@@ -10,10 +10,12 @@ Trên fork công khai, dùng tên GitHub và để trống họ tên, MSSV. Ghi 
 
 | STT | Tên GitHub | Họ và tên | MSSV | Phân công |
 |---:|---|---|---|---|
-| 1 |  `buiquyanh9-ai`| | | |
-| 2 | `hoangngochieu10012000`  | | |  |
-| 3 | `Danh1126` | | | |
-| 4 | `ZuyNoNguyen` | | | |
+| 1 | `buiquyanh9-ai` | | | Chu trình 1–3: `vong-doi.csv`, `su-co.csv`, `yeu-cau-kiem-duoc.csv` (Y1–Y4, dán Y5–Y6 do thành viên 3 gửi); capstone: mục "Quản trị AI" trong `charter-v0.md` |
+| 2 | `hoangngochieu10012000` | | | Lab A bước 1, 3: `quyet-dinh-nguon.csv`, `quyet-dinh-thuoc-tinh.csv`; chạy `kiem_datasheet.py` và báo số liệu cho thành viên 3 và 4; giữ `lab-7.md` (câu 1, 3, tổng hợp câu 2, 4) |
+| 3 | `Danh1126` | | | Lab A bước 2, 4, 5: `datasheet.md` (7 mục, kết luận); soạn Y5, Y6; câu 2 của `lab-7.md` |
+| 4 | `ZuyNoNguyen` | | | Lab B bước 7–9: `khao-sat-phan-loai.csv`, `danh-muc-ai.csv`, `risk-register.csv`; câu 4 của `lab-7.md` |
+
+**Quy tắc phối hợp:** mỗi file chỉ một người sửa; phần của người khác thì gửi cho chủ file dán vào. Điểm giao duy nhất là `ket-qua/so-lieu-datasheet.md` (thành viên 2 chạy sau khi chốt nguồn). Cuối buổi chạy `python3 -m labkit` trên `main`. Chi tiết, điểm bàn giao và checklist: [PHAN-CONG.md](PHAN-CONG.md).
 
 ## Vai trong ba chu trình và Lab 7
 
@@ -21,10 +23,12 @@ Vai đổi sau mỗi chu trình: **Người gõ** (sửa file CSV, JSON, Markdow
 
 | Phần | Người gõ | Người đọc | Người chạy |
 |---|---|---|---|
-| Chu trình 1 · vòng đời AI | | | |
-| Chu trình 2 · rủi ro AI | | | |
-| Chu trình 3 · yêu cầu kiểm được | | | |
-| Lab 7 | | | |
+| Chu trình 1 · vòng đời AI | `buiquyanh9-ai` | `hoangngochieu10012000` | `Danh1126` |
+| Chu trình 2 · rủi ro AI | `hoangngochieu10012000` | `Danh1126` | `ZuyNoNguyen` |
+| Chu trình 3 · yêu cầu kiểm được | `Danh1126` | `ZuyNoNguyen` | `buiquyanh9-ai` |
+| Lab 7 | `ZuyNoNguyen` | `buiquyanh9-ai` | `hoangngochieu10012000` |
+
+Người không giữ vai nào ở một phần thì đọc chéo kết quả của phần đó.
 
 ## INDIVIDUAL
 
