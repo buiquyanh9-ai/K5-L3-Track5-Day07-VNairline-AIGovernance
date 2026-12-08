@@ -1,7 +1,7 @@
 # TEAM · Track 5 · Day 07
 
-- **Tên nhóm**
-- **Lớp**
+- **Tên nhóm** VNairline
+- **Lớp** Track 5
 - **Nhóm đọc chéo datasheet của chúng tôi**
 
 ## Thành viên
@@ -10,8 +10,10 @@ Trên fork công khai, dùng tên GitHub và để trống họ tên, MSSV. Ghi 
 
 | STT | Tên GitHub | Họ và tên | MSSV | Phân công |
 |---:|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
+| 1 |  `buiquyanh9-ai`| | | |
+| 2 | `hoangngochieu10012000`  | | |  |
+| 3 | `Danh1126` | | | |
+| 4 | `ZuyNoNguyen` | | | |
 
 ## Vai trong ba chu trình và Lab 7
 
