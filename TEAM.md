@@ -34,6 +34,11 @@ Người không giữ vai nào ở một phần thì đọc chéo kết quả c�
 
 Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình đã làm cùng một điều mình học được.
 
+### @ZuyNoNguyen
+
+- Việc đã làm: Hoàn thiện toàn bộ Lab B gồm phân loại 14 phản hồi khảo sát (`ngay-07/khao-sat-phan-loai.csv`), lập danh mục 14 hệ thống kèm 4 công cụ shadow AI và phân loại theo Luật 134/QĐ 33/NĐ 142 (`capstone/khung-ai/danh-muc-ai.csv`), xây dựng sổ rủi ro 9 mục có bằng chứng số từ datasheet (`ngay-07/risk-register.csv`), hoàn thiện ghi chép `ngay-07/lab-7.md` và đọc chéo quyết định nguồn của thành viên 2.
+- Điều học được: Mức rủi ro theo luật (đối chiếu phạm vi từng mục của Danh mục QĐ 33/2026 và Điều 9 NĐ 142/2026) khác với mức tác động nội bộ — hệ thống xếp `THAP` theo luật như DriverFast hay công cụ shadow AI vẫn có thể gây tác động `CAO` và cần kiểm soát chặt trước khi vận hành.
+
 ### @ten-github
 
 - Việc đã làm:
