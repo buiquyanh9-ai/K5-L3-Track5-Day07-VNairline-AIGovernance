@@ -1,5 +1,5 @@
 nguon,quyet_dinh,can_cu,loc_bo,ghi_chu
-S1A_APP,…,…,,
-S1B_APP,…,…,,
-S2_MOI_GIOI,…,…,,
-S3_DOI_TAC,…,…,,
+S1A_APP,LOAI,"Mục đích ban đầu chỉ là xét tuyển tài xế và không có ô đồng ý riêng cho huấn luyện AI (điều khoản chỉ ghi chung ""cải thiện dịch vụ""), không đủ cơ sở pháp lý để tái sử dụng cho mục đích huấn luyện mô hình theo Luật BVDLCN 91/2025/QH15.",,Nếu muốn sử dụng sau này cần phối hợp Pháp chế xin lại sự đồng ý riêng của ứng viên cho mục đích huấn luyện AI.
+S1B_APP,DUNG_CO_DIEU_KIEN,"Có ô đồng ý riêng không bật sẵn cho mục đích dùng hồ sơ đã ẩn tên để cải thiện quy trình tuyển dụng kể cả huấn luyện mô hình; nhãn do nhân viên tuyển dụng CaseCo gán (tương quan điểm test +0,40). Bắt buộc tôn trọng quyền phản đối của ứng viên theo Luật BVDLCN 91/2025/QH15.",phan_doi_huan_luyen=co,"Phải ẩn tên (bỏ cột ho_ten) đúng cam kết trong ô đồng ý; lọc bỏ 23 hồ sơ đã phản đối trước khi xuất tập huấn luyện và tiếp tục kiểm định thiên lệch nhãn."
+S2_MOI_GIOI,LOAI,"Mua từ công ty môi giới nhưng không rõ mục đích thu thập ban đầu và không có bằng chứng đồng ý của ứng viên (không có cơ sở pháp lý). Nhãn do bên môi giới tự gán có tương quan với điểm bài test là -0,11 (gần 0), không phản ánh năng lực đo được.",,Báo Pháp chế và phòng Mua hàng rà soát hợp đồng mua dữ liệu; xóa dữ liệu này khỏi kho huấn luyện và ngừng mua nguồn thiếu chứng từ đồng ý.
+S3_DOI_TAC,LOAI,"Chuyển giao từ hợp đồng sáp nhập năm 2023 chỉ với mục đích vận hành đội xe của hãng cũ, không có sự đồng ý cho huấn luyện AI tuyển dụng. Ngoài ra nhãn tuyển dụng được gán theo tiêu chí của hãng cũ, khác tiêu chí của CaseCo.",,Báo Pháp chế xác nhận phạm vi hợp đồng sáp nhập; chỉ sử dụng cho mục đích vận hành, không đưa vào tập huấn luyện DriverFast.
