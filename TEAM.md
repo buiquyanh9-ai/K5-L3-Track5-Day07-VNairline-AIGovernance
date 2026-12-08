@@ -38,3 +38,8 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 
 - Việc đã làm:
 - Điều học được:
+
+### @Danh1126
+
+- Việc đã làm: Soạn hoàn chỉnh `ngay-07/datasheet.md` (7 mục và kết luận `DUNG_CO_DIEU_KIEN`) dựa trên số liệu từ `ket-qua/so-lieu-datasheet.md` (977 hồ sơ từ `S1B_APP`), viết hai yêu cầu kiểm được `Y5`, `Y6` gửi Người 1, gửi câu 2 cho `ngay-07/lab-7.md` cho Người 2, chạy `kiem_datasheet.py` và đọc chéo rủi ro `A10` của Người 4.
+- Điều học được: Dữ liệu đã ẩn tên và có sự đồng ý riêng vẫn có thể làm mô hình lệch kết quả nếu nhãn lịch sử mang thiên lệch hoặc tồn tại biến đại diện, nên quản trị AI cần đặt ngưỡng đo cụ thể và người chịu trách nhiệm rõ ràng trước khi dùng.
